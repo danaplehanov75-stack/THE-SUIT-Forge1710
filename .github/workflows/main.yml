@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'THE_SUIT_Forge1710_Updated_Source/THE_SUIT_work/**'
-      - '.github/workflows/build-the-suit.yml'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: read
@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '8'
@@ -28,6 +28,13 @@ jobs:
           curl -L --fail https://services.gradle.org/distributions/gradle-2.14.1-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-2.14.1/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Minecraft 1.7.10 asset index
+        run: |
+          mkdir -p "$HOME/.gradle/caches/minecraft/assets/indexes"
+          curl -L --fail "https://launchermeta.mojang.com/v1/packages/1863782e33ce7b584fc45b037325a1964e095d3e/1.7.10.json" \
+            -o "$HOME/.gradle/caches/minecraft/assets/indexes/1.7.10.json"
+          test -s "$HOME/.gradle/caches/minecraft/assets/indexes/1.7.10.json"
 
       - name: Build Forge mod
         working-directory: THE_SUIT_Forge1710_Updated_Source/THE_SUIT_work
