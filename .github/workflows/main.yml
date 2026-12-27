@@ -1,0 +1,42 @@
+name: Build THE SUIT (Minecraft 1.7.10)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'THE_SUIT_Forge1710_Updated_Source/THE_SUIT_work/**'
+      - '.github/workflows/build-the-suit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Install Gradle 2.14.1
+        run: |
+          curl -L --fail https://services.gradle.org/distributions/gradle-2.14.1-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-2.14.1/bin" >> "$GITHUB_PATH"
+
+      - name: Build Forge mod
+        working-directory: THE_SUIT_Forge1710_Updated_Source/THE_SUIT_work
+        run: gradle --no-daemon setupDecompWorkspace build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-SUIT-Forge1710
+          path: THE_SUIT_Forge1710_Updated_Source/THE_SUIT_work/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
