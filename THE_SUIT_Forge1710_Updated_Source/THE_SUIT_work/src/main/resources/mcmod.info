@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "thesuit",
+    "name": "THE SUIT",
+    "description": "A mysterious resource-requesting NPC that can become hostile.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["SUUB"],
+    "credits": "Created with ChatGPT",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": ""
+  }
+]
